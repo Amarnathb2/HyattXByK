@@ -1,0 +1,520 @@
+﻿@using CMS.Base
+@using CMS.Membership
+@model Hyatt.Models.RegistrationViewModel
+
+@* carousel slider *@
+
+<main id="main">
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+        <div class="container">
+            <ol>
+                <li><a href="/">Home</a></li>
+                <li>@Model.Title</li>
+            </ol>
+            <h2>@Model.Title</h2>
+            <!-- End Breadcrumbs -->
+        </div>
+    </section>
+
+   <section class="inner-page pt-3 registerbox login-form">
+            <div class="container">
+                <h3>Registration Form</h3>
+                <p class="login-para">
+                    <strong> @Model.Description </strong>
+                </p>
+                <!-- Nav pills -->
+                <ul class="nav nav-pills" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-toggle="tab" href="#menu1">Create New Account</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " href="/login">Login</a>
+                    </li>
+                </ul>
+                <!-- Tab panes -->
+                <div class="tab-content">
+                    <div id="menu1" class="container tab-pane active">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" class="" data-parent=".tab-pane" href="#collapseTwo">
+                                        Create New Account
+                                    </a>
+                                </h4>
+                            </div>
+                            @if (Model.registerSuccesfull == false)
+                            {
+                                <form id="form" class="form form--section mt-4" asp-action="Register" method="post">
+                                    <div class="row">
+                                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                                        <div class="col-md-12 form-group mt-3">
+                                            <label class="form-label" for="Denotesrequired">Denotes required fields<span>*</span></label>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-4">
+                                            @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "form-label" })<span>*</span>
+                                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-4">
+                                            @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "form-label" })<span>*</span>
+                                            <div>
+                                                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control"} })
+                                                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-md-6 form-group mt-4">
+                                            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "form-label" })<span>*</span>
+                                            <div>
+                                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control", @type = "email" } })
+                                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-4">
+                                            @Html.LabelFor(model => model.PhoneNumber, htmlAttributes: new { @class = "form-label" })
+                                            <div>
+                                                @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control", type = "tel", oninput = "validatePhoneNumber(this)"} })
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-4">
+
+                                            <div class="confirm-password password-strength-show">
+
+                                                <div class="password-strength password-align">
+                                                    @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "form-label" })<span>*</span>
+                                                    @Html.PasswordFor(model => model.Password, htmlAttributes: new { @class = "form-control", @type = "password", @placeholder = "Password" })
+
+                                                    <span class="spanPwd">
+                                                        <i id="showPassword" class="bi bi-eye"></i>
+                                                    </span>
+                                                    @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                                                    <p class="small pt-1">
+                                                        Password Strength:
+                                                        <span id="status"></span>
+                                                    </p>
+                                                    <div id="password-strength-msg" style="display:none">
+                                                        <p class="small pt-1">
+                                                            <span id="passwordValidationMessage" class="text-danger" style="font-size: 1rem;"></span>
+                                                        </p>
+                                                        <p class="small pt-1">
+                                                            <span id="passwordValidationMessage1" class="text-danger" style="font-size: 1rem;"></span>
+                                                        </p>
+                                                        <p class="small pt-1">
+                                                            <span id="passwordValidationMessage2" class="text-danger" style="font-size: 1rem;"></span>
+                                                        </p>
+                                                        <p class="small pt-1">
+                                                            <span id="passwordValidationMessage3" class="text-danger" style="font-size: 1rem;"></span>
+                                                        </p>
+                                                        <p class="small pt-1">
+                                                            <span id="passwordValidationMessage4" class="text-danger" style="font-size: 1rem;"></span>
+                                                        </p>
+                                                    </div>
+                                                    <div class="pwd-progress">
+                                                        <span id="reset-error" class="error-msg" style="display:none"></span>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-3" >
+                                            <div class="ConfirmationSeparator">
+
+                                                @Html.LabelFor(model => model.PasswordConfirmation, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                                @Html.PasswordFor(model => model.PasswordConfirmation, htmlAttributes: new { @class = "form-control", @type = "password", @placeholder = "Password",style="margin-top: 5px;" })
+
+                                                <span class="spanPwd">
+                                                    <i id="showConfirmPassword" class="bi bi-eye"></i>
+                                                </span>
+                                                @Html.ValidationMessageFor(model => model.PasswordConfirmation, "", new { @class = "text-danger" })
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.AddressLine1, htmlAttributes: new { @class = "form-label" })
+                                            @Html.EditorFor(model => model.AddressLine1, new { htmlAttributes = new { @class = "form-control" } })
+                                        </div>
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.AddressLine2, htmlAttributes: new { @class = "form-label" })
+                                            @Html.EditorFor(model => model.AddressLine2, new { htmlAttributes = new { @class = "form-control" } })
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.Country, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+
+                                            <div class="select-dropdown w-100 DropDownField">
+                                            @Html.DropDownListFor(model => model.Country, Model.CountryList, "-- Select Country --", new { @class = "form-control" })
+
+                                            </div>
+                                            @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+                                        </div>
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.City, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                                        </div>
+
+                                        <div id="statesSel" class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.State, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+
+                                            <div class="select-dropdown w-100 DropDownField">
+                                            @Html.DropDownListFor(model => model.State, Model.StatesList, "-- Select State --", new { @class = "form-control" })
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.PostalCode, htmlAttributes: new { @class = "form-label" })
+                                            @Html.EditorFor(model => model.PostalCode, new { htmlAttributes = new { @class = "form-control", type = "tel", oninput="validatePostalCode(this)" } })
+                                            @Html.ValidationMessageFor(model => model.PostalCode, "", new { @class = "text-danger" })
+
+                                        </div>
+
+
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.AgencyName, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                            @Html.EditorFor(model => model.AgencyName, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.AgencyName, "", new { @class = "text-danger" })
+                                        </div>
+
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.IATANumber, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                            @Html.EditorFor(model => model.IATANumber, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.IATANumber, "", new { @class = "text-danger" })
+                                        </div>
+                                       @*  <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.ConsortiaAffiliation, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+
+                                            <div class="select-dropdown w-100 DropDownField">
+                                                @if (ViewBag.ListOfConsotoriaAffliations != null)
+                                                {
+                                                    <select class="form-control" asp-for="ConsortiaAffiliation" asp-items="@(new SelectList(@ViewBag.ListOfConsotoriaAffliations, "Value", "Text"))">
+                                                    </select>
+
+                                                }
+                                            </div>
+
+                                            @Html.ValidationMessageFor(model => model.ConsortiaAffiliation, "", new { @class = "text-danger" })
+                                        </div> *@
+
+                                    <div class="col-md-6 form-group mt-3">
+                                        @Html.LabelFor(model => model.ConsortiaAffiliation, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                        @Html.EditorFor(model => model.ConsortiaAffiliation, new { htmlAttributes = new { @class = "form-control" } })
+                                        @Html.ValidationMessageFor(model => model.ConsortiaAffiliation, "", new { @class = "text-danger" })
+                                    </div>
+                                        <div class="col-md-6 form-group mt-3">
+                                            @Html.LabelFor(model => model.WorldOfHyattNumber, htmlAttributes: new { @class = "form-label" })<span class="req">*</span>
+                                            @Html.EditorFor(model => model.WorldOfHyattNumber, new { htmlAttributes = new { @class = "form-control" } })
+                                            @Html.ValidationMessageFor(model => model.WorldOfHyattNumber, "", new { @class = "text-danger" })
+                                        </div>
+
+
+                                    <div class="section-title" style="padding-top: 30px;"><b>User Security Questions</b></div>
+
+                                    <div class="form-group">In the event that you are locked out of your account, and cannot access your email, these questions and answers will allow you to unlock your account and reset your password.</div>
+
+                                    <div class="form-group sqerrormessage">&nbsp;</div>
+
+                                    <div class="row mt-3">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.UserQuestion1, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                <div class="select-dropdown w-100 DropDownField">
+                                                    @Html.DropDownListFor(model => model.UserQuestion1, Model.SecurityQuestionList, "-- Select Question 1 --", new { @class = "form-control" })
+                                                </div>
+                                                @*@Html.EditorFor(model => model.Question1, new { htmlAttributes = new { @class = "form-control",@placeholder="Example : What is the name of your favorite restaurant?" } })*@
+                                                @Html.ValidationMessageFor(model => model.UserQuestion1, "", new { @class = "text-danger" })
+                                                <br />
+                                                @Html.LabelFor(model => model.UserAnswer1, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                @Html.EditorFor(model => model.UserAnswer1, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                                                @Html.ValidationMessageFor(model => model.UserAnswer1, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.UserQuestion2, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                <div class="select-dropdown w-100 DropDownField">
+                                                    @Html.DropDownListFor(model => model.UserQuestion2, Model.SecurityQuestionList, "-- Select Question 1 --", new { @class = "form-control" })
+                                                </div>
+                                                @Html.ValidationMessageFor(model => model.UserQuestion2, "", new { @class = "text-danger" })
+                                                <br />
+                                                @Html.LabelFor(model => model.UserAnswer2, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                @Html.EditorFor(model => model.UserAnswer2, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                                                @Html.ValidationMessageFor(model => model.UserAnswer2, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+                                        <br />
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.UserQuestion3, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                <div class="select-dropdown w-100 DropDownField">
+                                                    @Html.DropDownListFor(model => model.UserQuestion3, Model.SecurityQuestionList, "-- Select Question 1 --", new { @class = "form-control" })
+                                                </div>
+                                                @Html.ValidationMessageFor(model => model.UserQuestion3, "", new { @class = "text-danger" })
+                                                <br />
+                                                @Html.LabelFor(model => model.UserAnswer3, htmlAttributes: new { @class = "label form-label" })<span style="color: red">*</span>
+                                                @Html.EditorFor(model => model.UserAnswer3, new { htmlAttributes = new { @class = "form-control mb-3" } })
+                                                @Html.ValidationMessageFor(model => model.UserAnswer3, "", new { @class = "text-danger" })
+                                            </div>
+                                        </div>
+
+                                        <div class="opted-in  pt-4" style="">
+                                            <div class="form-check ios-check">
+                                                @Html.CheckBoxFor(model => model.OptedInEmails, new { htmlAttributes = new { @class = "form-check-input checkbox-design" } })
+                                                @Html.LabelFor(model => model.OptedInEmails, htmlAttributes: new { @class = "form-label validation", style = "font-weight: bold;" })
+
+
+                                            </div>
+                                        </div>
+
+
+                                        <div class="opted-in-email pt-4" style="">
+                                            <div class="form-check ios-check">
+                                                @Html.CheckBoxFor(model => model.OptedIn, new { htmlAttributes = new { @class = "form-check-input checkbox-design" } })
+                                                @Html.LabelFor(model => model.OptedIn, htmlAttributes: new { @class = "form-label validation", style = "font-weight: bold;" })
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <button class="btn btn-primary" style="margin-top: 3%;">Register</button>
+                                        </div>
+                                    </div>
+
+                                        
+                                    </div>
+                                </form>
+                            }
+                            else if (Model.registerSuccesfull == true)
+                            {
+                                <div class="row">
+                                    <div class="row profile-info-hyatt">
+                                        <h4>Your registration is successfull</h4>
+
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+        </section>
+
+</main>
+@section Scripts{
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="~/Content/Styles/js/form-input.js" type="text/javascript"></script>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-ajax-unobtrusive/3.2.6/jquery.unobtrusive-ajax.min.js"></script>
+    <script src="https://code.jquery.com/jquery-1.9.1.min.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function() {
+
+            $("#Country").change(function() {
+                var countryId = $(this).val();
+
+                if (countryId == 'US' || countryId == 'CA') {
+
+                    $("#statesSel").show();
+                    $("#State").empty();
+
+                    $.ajax({
+                        type: "GET",
+                        url: '/Registration/LoadStates',
+                        data: { country: countryId },
+                        success: successFunc,
+                        error: errorFunc
+                    });
+                    function successFunc(data) {
+                        console.log(data);
+
+                        if (data.stateList.length > 0) {
+
+                            $.each(data.stateList, function(index, item) {
+                                $("#State").append($('<option>', {
+                                    value: item.value,
+                                    text: item.text
+                                }));
+                            });
+
+                        }
+                    }
+                    function errorFunc() {
+                        console.log('error loading states');
+                        $("#statesSel").hide();
+
+                    }
+
+                    // console.log("us or canada");
+
+                }
+                else {
+                    $("#statesSel").hide();
+                }
+            });
+
+        });
+
+
+
+    </script>
+    <script type="text/javascript">
+
+
+        $("#showPassword").click(function() {
+            var passwordField = $("#Password");
+            var passwordFieldType = $("#Password").attr("type");
+
+            if (passwordFieldType === "password") {
+                $("#Password").attr("type", "text");
+                $("#showPassword").removeClass('bi-eye');
+                $("#showPassword").addClass('bi-eye-slash');
+
+
+            }
+            else {
+                $("#Password").attr("type", "password");
+                $("#showPassword").removeClass('bi-eye-slash');
+                $("#showPassword").addClass('bi-eye');
+
+            }
+        });
+
+        $("#showConfirmPassword").click(function() {
+            var confirmPasswordField = $("#PasswordConfirmation");
+            var confirmPasswordFieldType = $("#PasswordConfirmation").attr("type");
+
+            if (confirmPasswordFieldType === "password") {
+                $("#PasswordConfirmation").attr("type", "text");
+                $("#showConfirmPassword").removeClass('bi-eye');
+                $("#showConfirmPassword").addClass('bi-eye-slash');
+
+            } else {
+                $("#PasswordConfirmation").attr("type", "password");
+                $("#showConfirmPassword").removeClass('bi-eye-slash');
+                $("#showConfirmPassword").addClass('bi-eye');
+            }
+        });
+
+    </script>
+
+    <script type="text/javascript">
+        $('#Password').on('input', function() {
+            var password = $('#Password').val();
+            var validationMessageElement = document.getElementById('passwordValidationMessage');
+            var validationMessageElement2 = document.getElementById('passwordValidationMessage1');
+            var validationMessageElement3 = document.getElementById('passwordValidationMessage2');
+            var validationMessageElement4 = document.getElementById('passwordValidationMessage3');
+            var validationMessageElement5 = document.getElementById('passwordValidationMessage4');
+            var strength = 0;
+
+            if (password.length < 12 || password.length > 32) {
+                $('#password-strength-msg').show();
+                $('#status').text('Weak');
+                $('#status').removeClass('acceptable average strong excellent');
+                $('#status').addClass('weak');
+                validationMessageElement.innerHTML = 'Password requirements:\n';
+                validationMessageElement2.innerHTML = '- Minimum length of 12 characters\n';
+                validationMessageElement3.innerHTML = '- At least one lowercase and one uppercase letter\n';
+                validationMessageElement4.innerHTML = '- At least one digit (0-9)\n';
+                validationMessageElement5.innerHTML = '- At least one special character (!@@$%^&*(),.?":{}|<>)';
+                return;
+            }
+
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) {
+                strength += 1;
+            }
+            if (password.match(/[0-9]/)) {
+                strength += 1;
+            }
+            if (/[!@@$%^&*(),.?":{}|<>]/.test(password)) {
+                strength += 1;
+            }
+
+            if (strength === 2 && password.length >= 8) {
+                $('#status').text('Acceptable');
+                $('#status').removeClass('weak average strong excellent');
+                $('#status').addClass('acceptable');
+                validationMessageElement.innerHTML = 'Password requirements:\n';
+                validationMessageElement2.innerHTML = '- Minimum length of 12 characters\n';
+                validationMessageElement3.innerHTML = '- At least one lowercase and one uppercase letter\n';
+                validationMessageElement4.innerHTML = '- At least one digit (0-9)\n';
+                validationMessageElement5.innerHTML = '- At least one special character (!@@$%^&*(),.?":{}|<>)';
+                $('#password-strength-msg').hide();
+            } else if (strength === 3 && password.length >= 8) {
+                $('#status').text('Excellent');
+                $('#status').removeClass('weak acceptable average strong');
+                $('#status').addClass('excellent');
+                validationMessageElement.innerHTML = '';
+                validationMessageElement2.innerHTML = '';
+                validationMessageElement3.innerHTML = '';
+                validationMessageElement4.innerHTML = '';
+                validationMessageElement5.innerHTML = '';
+                $('#password-strength-msg').hide();
+            }
+        });
+
+
+    </script>
+
+    <script>
+        function validatePhoneNumber(input) {
+            // Remove non-numeric characters
+            var cleaned = input.value.replace(/\D/g, '');
+
+            // Check if it contains only numbers and has a length of 10
+            if (cleaned.length > 12) {
+
+                input.value = cleaned.slice(0, 10); // Clear the input
+            } else {
+                // Update the input value
+                input.value = cleaned;
+            }
+        }
+
+        function validatePostalCode(input) {
+            var selectedCountry = $("#Country").val();
+            if (selectedCountry === 'United States') {
+                // For US postal codes, allow only 5-digit numbers
+                input.value = input.value.replace(/\D/g, '').substring(0, 5);
+            } else {
+                // For other countries, remove special characters
+                input.value = input.value.replace(/[^\w\s]/gi, '');
+            }
+        }
+
+        function validateInputForCharactersOnly(input) {
+            var firstName = input.value;
+            var regex = /^[a-zA-Z]+$/; // Regular expression to match only letters (both uppercase and lowercase)
+            if (!regex.test(firstName)) {
+                input.value = firstName.replace(/[^a-zA-Z]/g, ''); // Replace any characters that are not letters with an empty string
+            }
+        }
+
+        function validateEmailFormat() {
+            var emailInput = document.getElementById('Email').value;
+            var emailRegex = /^[a-zA-Z0-9._-]+@@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+            var validationMessageElement = document.getElementById('emailValidationMessage');
+
+            if (!emailRegex.test(emailInput)) {
+                validationMessageElement.innerHTML = 'Please enter a valid email address in the format mymail@domain.com.';
+                return false;
+            }
+
+            // Clear the validation message if the email is valid
+            validationMessageElement.innerHTML = '';
+            return true;
+        }
+    </script>
+}

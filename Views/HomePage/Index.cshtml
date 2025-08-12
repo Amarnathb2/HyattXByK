@@ -1,0 +1,59 @@
+﻿@using Hyatt.Helpers
+@model Hyatt.Models.HomePageViewModel
+
+<style>
+    .invalidData {
+        border: 1px solid red;
+    }
+</style>
+
+
+<section id="hero" style="background-image:url('@Model.ImageUrl'); background-repeat: no-repeat; background-size: cover; width: 100%;" class="d-flex flex-column justify-content-center align-items-center">
+    <div class="container aos-init aos-animate" data-aos="fade-in">
+        <h1>@Model.Title</h1>
+        <h2>@Model.Subtitle</h2>
+
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="d-flex align-items-center True">
+                <a class="btn-get-started scrollto" href="~/registration">Register Now</a>
+            </div>
+        }
+    </div>
+</section>
+
+<main id="main">
+    <section id="why-us" class="why-us">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12 col-lg-12 d-flex">
+                    <div class="icon-boxes d-flex flex-column justify-content-center">
+                        <div class="row" style="padding: 60px;">
+                            @await Html.PartialAsync("_HomeTiles", Model.HomePageTiles)
+                        </div>
+                        <div class="row" style="padding: 60px;">
+                            <div class="d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+                                <div class="mt-4 mt-xl-0">
+                                    <p>@Html.Raw(Model.MainDescription)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+
+
+            <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200">
+                <editable-area area-identifier="top"
+                               area-options-allowed-widgets="@AreaRestrictionHelper.GetLandingPageRestrictions()" />
+            </div>
+        </div>
+    </section>
+</main>
+

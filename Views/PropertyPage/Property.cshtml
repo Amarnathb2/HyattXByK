@@ -1,0 +1,122 @@
+﻿@model Hyatt.Models.PropertyViewModel
+
+@if (Model != null)
+{
+    <main id="main" class="scrolled-offset">
+        <!-- ======= Breadcrumbs ======= -->
+        <section id="breadcrumbs" class="breadcrumbs">
+            <div class="container">
+                <ol>
+                </ol>
+                <a href="/Our-Resorts" class="CMSBreadCrumbsLink">Our Resorts</a> / <span class="CMSBreadCrumbsCurrentItem">@Model.Title</span>
+                <h2>@Model.Title</h2>
+
+            </div>
+        </section>
+        <!-- End Breadcrumbs -->
+
+        <section id="portfolio-details" class="portfolio-details">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="portfolio-info">
+                        <div class="col-sm-12">
+
+                            <div class="shadow_card">
+                                <div class="row">
+                                    <!-- <a href="" class="resortArrowP"></a>
+                                     <a href="" class="resortArrowN"></a>-->
+                                    <a href="/@Model.PrevPageUrl" class="resortArrowP"></a>
+                                    <a href="/@Model.NextPageUrl" class="resortArrowN"></a>
+                                    <div class="col-sm-6">
+                                        <h3>@Model.Title</h3>
+                                        <ul>
+                                            <li><strong><i class="bi bi-geo-alt"></i></strong> @Model.Address, @Model.City, @Model.State, @Model.Country, @Model.Zip </li>
+                                            <li style="style"><strong><i class="bi bi-phone"></i></strong> @Model.Phone </li>
+
+
+                                            @{
+                                                if (!string.IsNullOrEmpty(@Model.EmailAddress))
+                                                {
+                                                    if (Model.EmailAddress.Contains(';') == true)
+                                                    {
+                                                        var emailList = Model.EmailAddress.Split(';');
+                                                        if (emailList.Length > 0)
+                                                        {
+                                                            foreach (var emailStr in emailList)
+                                                            {
+                                                                <li><strong><i class="bi bi-envelope"></i></strong> <a href="mailto:@emailStr">@emailStr</a></li>
+                                                            }
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        <li><strong><i class="bi bi-envelope"></i></strong> <a href="mailto:@Model.EmailAddress">@Model.EmailAddress</a></li>
+                                                    }
+                                                }
+                                            }
+
+
+                                            @{
+                                                if (!string.IsNullOrEmpty(Model.Website))
+                                                {
+                                                    <li style="style"><strong><i class="bi bi-globe2"></i></strong> <a href="@Model.WebsiteLiveLink" target="_blank">@Model.Website</a></li>
+                                                }
+                                                if (!string.IsNullOrEmpty(Model.SecondWebsite))
+                                                {
+                                                    <li class="False"><strong><i class="bi bi-globe2"></i></strong> <a href="@Model.SecondWebsiteLink" target="_blank">@Model.SecondWebsite</a></li>
+                                                }
+
+                                                if (!string.IsNullOrEmpty(Model.FactSheetPdf))
+                                                {
+                                                    <li style="style"><strong><i class="bi bi-file-earmark-pdf"></i> </strong> <a href="@Model.FactSheetPdf" target="_blank">Fact Sheet PDF</a></li>
+                                                }
+
+                                                if (!string.IsNullOrEmpty(Model.PhotoResourceLink))
+                                                {
+                                                    <li style="style"><strong><i class="bi bi-globe2"></i></strong> <a href="@Model.PhotoResourceLink" target="_blank">Photo Resource link</a></li>
+                                                }
+
+                                            }
+
+
+
+                                        </ul>
+                                        <div class="social-links-detail text-left text-lg-right pt-3 pt-lg-0">
+                                            <a target="_blank" href="@Model.FacebookURL" class="facebook"><i class="bi bi-facebook"></i></a>
+                                            <a target="_blank" href="@Model.IGUrl" class="instagram"><i class="bi bi-instagram"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <img src="@Model.PropertyImage" class="img-fluid" alt="">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="portfolio-description">
+                                <p>
+                                    @Html.Raw(Model.Description)
+                                </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="portfolio" class="portfolio">
+
+            <div class="container">
+                <div class="row portfolio-container aos-init aos-animate" data-aos="fade-up" data-aos-delay="200" style="position: relative; height: 589.718px;">
+
+                    @*  <vc:hyatt-property-gallery current-node-id="@Model.NodeId" current-page-path="@Model.PageUrl" /> *@
+                    @await Html.PartialAsync("~/Views/PropertyPage/_PropertyGalleryImage.cshtml", Model.GalleryImage)
+
+                </div>
+            </div>
+
+
+
+        </section>
+
+    </main>
+}

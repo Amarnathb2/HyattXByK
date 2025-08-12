@@ -1,0 +1,28 @@
+﻿@model Hyatt.Components.Widgets.OurResortListing.OurResortListingViewModel
+
+@if (Model != null && Model.Resorts != null && Model.PropertyUrls != null)
+{
+    var index = 0;
+    foreach (var resort in Model.Resorts)
+    {
+        var img = resort.Image?.FirstOrDefault();
+        var _image = img != null ? $"/getmedia/{img.Identifier}/{img.Name}" : string.Empty;
+        var resortUrl = Model.PropertyUrls.Count > index ? Model.PropertyUrls[index] : "#";
+
+        <div class="col-lg-4 col-md-4 portfolio-item filter-app">
+            <a href="@resortUrl" class="details-link" title="More Details">
+                <img src="@_image" class="img-fluid" alt="@resort.Title" />
+                <div class="portfolio-info">
+                    <h4>@resort.Title</h4>
+                    <p>
+                        @resort.Address <br />
+                        @resort.City,
+                        @resort.State, @resort.Country, @resort.Zip
+                    </p>
+                </div>
+            </a>
+        </div>
+
+        index++;
+    }
+}

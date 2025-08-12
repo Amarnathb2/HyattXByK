@@ -1,0 +1,30 @@
+﻿using Hyatt.Admin.ProjectSettings.WebChannelSettings;
+using Kentico.Xperience.Admin.Base;
+using Kentico.Xperience.Admin.Base.Forms;
+using System.Threading.Tasks;
+[assembly: UIPage(
+    parentType: typeof(WebChannelSnippetEditSection),
+    slug: "edit",
+    uiPageType: typeof(WebChannelSnippetEditPage),
+    name: "Edit snippet",
+    templateName: TemplateNames.EDIT,
+    order: 0)]
+namespace Hyatt.Admin.ProjectSettings.WebChannelSettings
+{
+    public class WebChannelSnippetEditPage : InfoEditPage<WebChannelSnippetInfo>
+    {
+        [PageParameter(typeof(IntPageModelBinder), typeof(WebChannelSnippetEditSection))]
+        public override int ObjectId { get; set; }
+
+        public WebChannelSnippetEditPage(IFormComponentMapper formComponentMapper, IFormDataBinder formDataBinder)
+                 : base(formComponentMapper, formDataBinder)
+        {
+        }
+
+        public override Task ConfigurePage()
+        {
+            PageConfiguration.UIFormName = "webchannelsnippetedit";
+            return base.ConfigurePage();
+        }
+    }
+}

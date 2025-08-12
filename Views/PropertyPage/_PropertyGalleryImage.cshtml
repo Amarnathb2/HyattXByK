@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Hyatt.Models.PropertyGalleryImageViewModel>
+
+
+@if (Model != null)
+{
+    int leftPos = 0;
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="row portfolio-container" data-aos="fade-up" data-aos-delay="200">
+                @foreach (var image in Model)
+                {
+                    var img = image.MainImage.FirstOrDefault();
+                    var _image = $"/getmedia/{img.Identifier}/{img.Name}" ?? string.Empty;
+                    <div class="col-lg-4 col-md-4 portfolio-item filter-app" style="@($"margin-left:{leftPos}px")">
+                        <a href="@_image" data-gallery="portfolioGallery" class="portfolio-lightbox preview-link">
+                            <img src="@_image" class="img-fluid" alt="@image.Title" />
+                        </a>
+                        @image.Title
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

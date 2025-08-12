@@ -1,0 +1,38 @@
+﻿@using Hyatt.Components.Widgets.RichTextEditorWithButton
+@using Kentico.PageBuilder.Web.Mvc;
+
+@model ComponentViewModel<RichTextEditorWithButtonProperties>
+
+@if (Model != null)
+{
+    <div class="container">
+        <div class="px-50">
+            <div class="text-wrap-section">
+                <div class="row">
+                    <div class="col-12">
+
+                        <div class="container">
+                            <div class="text-wrap-section">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <h2 class="text-center">@Model.Properties.Heading</h2>
+
+                                        <p class="body-text-p">
+                                            @Html.Raw(Model.Properties.Text)
+                                        </p>
+
+                                        @if (Model.Properties.LinkUrl != null && !string.IsNullOrEmpty(Model.Properties.LinkTitle))
+                                        {
+                                            <p class="mt-5 text-left"><a class="btn btn-primary  btn-lg" href="@Model.Properties.LinkUrl" style="background-color: rgba(0, 162, 203, 1); border-color: rgba(0, 162, 203, 1);">@Model.Properties.LinkTitle</a></p>
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

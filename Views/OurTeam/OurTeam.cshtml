@@ -1,0 +1,63 @@
+﻿@model Hyatt.Models.OurTeamViewModel
+
+@if (Model != null)
+{
+    <main id="main">
+        <section id="team" class="team">
+            <!-- ======= Breadcrumbs ======= -->
+            <section id="breadcrumbs" class="breadcrumbs">
+                <div class="container">
+                    <ol>
+                        <li><a href="/">Home</a></li>
+                        <li>@Model.Title</li>
+                    </ol>
+                    <h2>@Model.Title</h2>
+
+                </div>
+            </section>
+            <!-- End Breadcrumbs -->
+
+            <section class="inner-page pt-3 registerbox">
+                <div class="section-title">
+                    <h2>@Html.Raw(Model.Description)</h2>
+                </div>
+                <div class="container">
+                    <div class="row teamBoxes">
+
+                        <style>
+                            .team .member p {
+                                font-style: normal;
+                            }
+                        </style>
+                        <!-- Our team memebers view component -->
+
+                        @if (Model.TeamMembers != null)
+                        {
+                            int i = 0;
+                            foreach (var ourTeamMember in Model.TeamMembers)
+                            {
+                                var img = @ourTeamMember.Image.FirstOrDefault();
+                                var _image = $"/getmedia/{img.Identifier}/{img.Name}" ?? string.Empty;
+                                <div class="col-sm-12 col-md-6 col-lg-3 d-flex align-items-stretch @i">
+                                    <div class="member">
+                                        <img src="@_image" alt="@ourTeamMember.Name" />
+                                        <h4>@ourTeamMember.Name</h4>
+                                        <span>@ourTeamMember.Designation</span>
+                                        <p>@Html.Raw(ourTeamMember.Address)</p>
+                                        <p><i class="bi bi-telephone"></i>@Html.Raw(@ourTeamMember.ContactNumber)</p>
+                                        <p><i class="bi bi-envelope"></i> <a href="mailto:@ourTeamMember.Email">@ourTeamMember.Email</a></p>
+                                    </div>
+                                </div>
+                                i++;
+                            }
+                        }
+
+                    </div>
+                </div>
+            </section>
+
+
+        </section>
+    </main>
+
+}

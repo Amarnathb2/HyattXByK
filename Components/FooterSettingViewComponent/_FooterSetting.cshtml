@@ -1,0 +1,41 @@
+﻿@model Hyatt.Models.FooterSettingViewModel
+@if (Model != null)
+{
+    var img = Model.FooterLogo.FirstOrDefault();
+    var _image = $"/getmedia/{img.Identifier}/{img.Name}" ?? string.Empty;
+    <!--======= Footer======= -->
+    <footer id="footer" style="background: #151f6d">
+        <div class="footer-top">
+            <div class="container">
+
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 footer-logo">
+                        <img id="p_lt_ctl03_EditableImage_ucEditableImage_imgImage" src="@_image" alt="" />
+                    </div>
+                    <div class="col-lg-4 col-md-4 footer-contact">
+                        @Html.Raw(Model.FooterMenu)
+                    </div>
+                    <div class="col-lg-4 col-md-4 footer-newsletter">
+                        <div class="footer-contact mb-1">
+                            @Html.Raw(Model.FooterDescription)
+                        </div>
+                        <nav class="nav footerNav">
+                            @Html.Raw(Model.SocialMedia)
+                        </nav>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="me-lg-auto text-center text-lg-end">
+                                    <div class="copyright"><a class="text-white" href="https://www.hyatt.com/en-US/info/privacy-policy-global" target="_blank">Hyatt Privacy Policy</a> | © Copyright Hyatt. All Rights Reserved</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--<div class="container pb-4 text-right">
+
+        </div>-->
+    </footer>
+    <!-- End Footer -->
+}

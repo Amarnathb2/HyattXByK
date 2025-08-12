@@ -1,0 +1,114 @@
+﻿@model IEnumerable<Hyatt.Models.NavigationViewModel>
+
+<!-- Include Bootstrap CSS -->
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+<nav id="navbar" class="navbar">
+    <ul>
+        
+        @functions {
+            // Function to replace hyphens with spaces
+            string FormatTitle(string title) => title?.Replace("-", " ");
+
+            // Get top-level menu items (fully no slash or top level)
+            IEnumerable<Hyatt.Models.NavigationViewModel> GetTopLevelItems()
+            {
+                return Model.Where(m => string.IsNullOrEmpty(m.URL) || !m.URL.Contains("/"));
+            }
+
+            // Get children for a parent URL (starts with parent URL + '/')
+            IEnumerable<Hyatt.Models.NavigationViewModel> GetChildren(string parentUrl)
+            {
+                var prefix = string.IsNullOrEmpty(parentUrl) ? "" : parentUrl + "/";
+                return Model.Where(m => m.URL != null && m.URL.StartsWith(prefix) && m.URL != parentUrl);
+            }
+        }
+
+        @foreach (var item in GetTopLevelItems())
+        {
+            var displayTitle = FormatTitle(item.Title);
+            var children = GetChildren(item.URL).ToList();
+            bool hasChildren = children.Any();
+
+            if (item.ShowInMenu == true)
+            {
+                if (hasChildren)
+                {
+                    <li class="dropdown">
+                        @if (!User.Identity.IsAuthenticated && displayTitle == "Welcome")
+                        {
+                            // do nothing or customize
+                        }
+                        else
+                        {
+                            @if (displayTitle == "Welcome" && User.Identity.IsAuthenticated)
+                            {
+                                <a href="@item.URL"><span>@displayTitle</span><i class="bi bi-chevron-down"></i></a>
+                            }
+                            else
+                            {
+                                <a href="@item.URL"><span>@displayTitle</span><i class="bi bi-chevron-down"></i></a>
+                            }
+                        }
+                        <ul>
+                            @foreach (var child in children)
+                            {
+                                // Get only last segment after '/'
+                                var lastSegment = child.URL?.Split('/').Last() ?? "";
+                                var displayChildTitle = FormatTitle(lastSegment);
+                                <li>
+                                    <a href="@child.URL">@displayChildTitle</a>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+                else
+                {
+                    <li>
+                        <a class="nav-link scrollto" href="@item.URL">@displayTitle</a>
+                    </li>
+                }
+            }
+        }
+
+        
+        @{
+            /*
+            var userinfo = UserInfoProvider.GetUserInfo(MembershipContext.AuthenticatedUser.UserID);
+            if (userinfo.IsInRole("HyattAdmin", SiteContext.CurrentSiteName))
+            {
+            <li>
+            <a class="nav-link scrollto" href="/adminpage/admindashboard">Admin</a>
+            </li>
+            }
+            */
+        }
+
+        <!-- Login / Logout Buttons -->
+        @if (User.Identity.IsAuthenticated)
+        {
+            <li style="padding: 10px;">
+                <a href="@Url.Action("Logout", "Login")" class="logout-button">Logout</a>
+            </li>
+        }
+        else
+        {
+            <li style="padding: 10px;">
+                <a class="nav-link scrollto" href="/login" style="color: #fff;background: #00a2cb;padding: 10px 20px;margin-left:23px; display: inline-block;transition: 0.3s;">Login</a>
+            </li>
+        }
+    </ul>
+</nav>
+
+<!-- Include scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('.scrollto').click(function() {
+            $('#myModal').modal('show');
+        });
+    });
+</script>

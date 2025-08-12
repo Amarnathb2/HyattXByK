@@ -1,0 +1,14 @@
+﻿@model IEnumerable<Hyatt.Models.HomePageTilesViewModel>
+
+@foreach (var homeTile in Model)
+{
+    <div class="col-sm-12 col-md-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="200">
+        <a href="@homeTile.PageLink" target="@(homeTile.OpenInNewTab || homeTile.IsExternalLink ?"_blank":"")">
+            <div class="icon-box mt-4 mt-xl-0" style="color:#ffffff;background:#00A2CB;">
+                <i class="@homeTile.IconImageClass"></i>
+                <h4>@homeTile.Title</h4>
+                <p> @Html.Raw(homeTile.Description) </p>
+            </div>
+        </a>
+    </div>
+}

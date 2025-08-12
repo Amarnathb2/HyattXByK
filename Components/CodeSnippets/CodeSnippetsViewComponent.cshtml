@@ -1,0 +1,11 @@
+﻿@using Hyatt.Admin.ProjectSettings.WebChannelSnippetType
+@model IEnumerable<CodeSnippetViewModel>
+
+@foreach (var codeSnippet in Model)
+{
+    if (!string.IsNullOrWhiteSpace(codeSnippet.CodeSnippetLabel))
+    {
+        <!-- code snippet for @codeSnippet.CodeSnippetLabel -->
+    }
+    @codeSnippet.CodeSnippetHtml
+}
